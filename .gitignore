@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+instance/
+.env
+app/uploads/templates/*
+!app/uploads/templates/.gitkeep
+app/uploads/signatures/*
+!app/uploads/signatures/.gitkeep
+app/uploads/signed_documents/*
+!app/uploads/signed_documents/.gitkeep

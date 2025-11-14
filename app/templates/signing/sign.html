@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block title %}Sign Document{% endblock %}
+{% block content %}
+<section class="signing">
+  <h1>Sign Document</h1>
+  <p>Hello {{ session.guardian_name }}, please sign the document below.</p>
+  <div id="document-viewer" data-session-token="{{ session.access_token }}">
+    <iframe src="{{ url_for('admin.template_preview', template_id=session.template.id) }}" title="Document" class="document-frame"></iframe>
+    <div id="signature-overlay"></div>
+  </div>
+
+  <div class="signature-input">
+    <p>Draw your signature:</p>
+    <canvas id="signature-canvas" width="600" height="200"></canvas>
+    <div class="controls">
+      <button id="clear-signature" type="button">Clear</button>
+      <button id="submit-signature" type="button">Submit</button>
+    </div>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/signing.js') }}"></script>
+{% endblock %}
